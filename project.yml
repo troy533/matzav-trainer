@@ -1,0 +1,46 @@
+name: MatzavTrainer
+options:
+  bundleIdPrefix: com.troy533
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+
+targets:
+  MatzavTrainer:
+    type: application
+    platform: iOS
+    sources:
+      - path: ios/Sources
+      - path: index.html
+        buildPhase: resources
+      - path: app.js
+        buildPhase: resources
+      - path: styles.css
+        buildPhase: resources
+    info:
+      path: ios/Info.plist
+      properties:
+        CFBundleDisplayName: Matzav Trainer
+        CFBundleDevelopmentRegion: he
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        LSRequiresIPhoneOS: true
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UILaunchScreen: {}
+        UIUserInterfaceStyle: Dark
+        UIStatusBarStyle: UIStatusBarStyleLightContent
+        UIViewControllerBasedStatusBarAppearance: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.troy533.matzavtrainer
+        PRODUCT_NAME: MatzavTrainer
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""

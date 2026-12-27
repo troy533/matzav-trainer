@@ -1,0 +1,65 @@
+name: Build unsigned IPA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ipa:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install xcodegen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build app (no code signing)
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project MatzavTrainer.xcodeproj \
+            -scheme MatzavTrainer \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build | tail -n 60
+
+      - name: Pack IPA
+        run: |
+          APP="build/Build/Products/Release-iphoneos/MatzavTrainer.app"
+          ls -la "$APP"
+          rm -rf Payload MatzavTrainer.ipa
+          mkdir Payload
+          cp -R "$APP" Payload/
+          zip -qry MatzavTrainer.ipa Payload
+          rm -rf Payload
+          unzip -l MatzavTrainer.ipa
+          shasum -a 256 MatzavTrainer.ipa
+
+      - name: Upload IPA as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MatzavTrainer-ipa
+          path: MatzavTrainer.ipa
+          if-no-files-found: error
+
+      - name: Publish release with IPA
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ipa-latest
+          name: Matzav Trainer — IPA לא חתום
+          body: |
+            קובץ IPA לא חתום של האפליקציה, נבנה אוטומטית ב-GitHub Actions על macOS.
+            צריך לחתום עליו מחדש (למשל עם Sideloadly או AltStore) כדי להתקין על אייפון.
+          files: MatzavTrainer.ipa
+          make_latest: true
