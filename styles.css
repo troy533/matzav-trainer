@@ -1,0 +1,77 @@
+:root{
+  --bg:#0f1216; --card:#181d24; --card2:#20272f; --line:#2a333d;
+  --txt:#eef2f6; --muted:#93a1b1; --acc:#3ddc97; --acc2:#1f9d6b; --warn:#ffb02e;
+  --radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Rubik,Arial,sans-serif;
+  font-size:16px;line-height:1.5}
+body{padding-bottom:96px;max-width:640px;margin:0 auto}
+h1{font-size:1.35rem;margin:0}
+h2{font-size:1.1rem;margin:0 0 10px}
+p{margin:0 0 8px}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:18px 16px 8px}
+.icon-btn{background:var(--card);border:1px solid var(--line);color:var(--txt);
+  width:42px;height:42px;border-radius:14px;font-size:1.1rem}
+main{padding:8px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;margin-bottom:14px}
+.plan-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pill{display:inline-block;background:#12352a;color:var(--acc);font-size:.75rem;
+  padding:3px 10px;border-radius:999px;margin-bottom:6px}
+.list{display:flex;flex-direction:column;gap:10px}
+.ex{display:flex;justify-content:space-between;align-items:center;gap:12px;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 16px}
+.ex.done{border-color:var(--acc2);background:#152a22}
+.ex b{display:block;font-size:1rem}
+.ex small{color:var(--muted);font-size:.82rem}
+.check{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:2px solid var(--line);
+  background:transparent;color:var(--muted);font-size:1rem}
+.ex.done .check{background:var(--acc);border-color:var(--acc);color:#06231a}
+button{font-family:inherit;cursor:pointer}
+.primary{background:var(--acc);color:#06231a;border:0;font-weight:700;
+  padding:14px 18px;border-radius:14px;font-size:1rem}
+.primary:active{transform:scale(.98)}
+.primary:disabled{opacity:.55}
+.ghost{background:transparent;color:var(--txt);border:1px solid var(--line);
+  padding:12px 14px;border-radius:14px;font-size:.95rem}
+.small-btn{padding:8px 12px;font-size:.85rem}
+.wide{width:100%}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.field{display:block;margin:0 0 12px}
+.field span{display:block;font-size:.85rem;color:var(--muted);margin-bottom:6px}
+input,textarea,select{width:100%;background:var(--card2);border:1px solid var(--line);
+  color:var(--txt);border-radius:12px;padding:12px;font-size:1rem;font-family:inherit}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--acc2)}
+.stat-row{display:flex;gap:10px;margin:8px 0 16px}
+.stat{flex:1;background:var(--card2);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.5rem;color:var(--acc)}
+.stat span{font-size:.75rem;color:var(--muted)}
+.chat{display:flex;flex-direction:column;gap:10px;max-height:340px;overflow-y:auto;
+  margin-bottom:12px}
+.msg{padding:10px 12px;border-radius:14px;font-size:.95rem;white-space:pre-wrap;
+  overflow-wrap:anywhere}
+.msg.me{background:#173b2c;align-self:flex-start}
+.msg.ai{background:var(--card2);align-self:flex-end}
+.msg.note{background:#3a2a10;color:#ffd18a;align-self:center;font-size:.85rem;text-align:center}
+.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;
+  background:#141920ee;backdrop-filter:blur(12px);border-top:1px solid var(--line);
+  padding:10px 8px calc(10px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
+.tab{background:none;border:0;color:var(--muted);font-size:.9rem;padding:8px 18px;
+  border-radius:12px}
+.tab.active{color:var(--acc);background:#12352a;font-weight:700}
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);
+  background:#243040;color:var(--txt);padding:10px 18px;border-radius:999px;
+  font-size:.9rem;box-shadow:0 8px 24px #0008;z-index:10}
+.hidden{display:none!important}
+#photoPreview{width:100%;border-radius:14px;margin:10px 0}
+.file-btn{display:inline-block}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid #06231a55;
+  border-top-color:#06231a;border-radius:50%;animation:spin .8s linear infinite;
+  vertical-align:-2px;margin-inline-end:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
