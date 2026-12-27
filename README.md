@@ -38,9 +38,27 @@ python3 -m http.server 3000
 2. לוחצים על כפתור השיתוף → **הוסף למסך הבית**.
 3. האפליקציה נפתחת כמו אפליקציה רגילה, במסך מלא.
 
-## למה אין כאן קובץ IPA
+## קובץ IPA (לא חתום)
+התיקייה `ios/` מכילה אפליקציית אייפון קטנה ב-SwiftUI שמציגה את האפליקציה של הווב. היא לא צריכה אתרי אינטרנט: כל הקבצים ארוזים בפנים.
+הקובץ נבנה אוטומטית על ידי GitHub Actions במחשב macOS (קובץ העבודה `.github/workflows/build-ipa.yml`). כל דחיפה ל-`main` בונה מחדש את הקובץ.
 
-קובץ IPA הוא אפליקציית אייפון אמיתית. כדי לבנות אחד צריך מחשב Mac עם Xcode. אי אפשר לבנות אותו מהשרת הזה. לכן הפרויקט הזה הוא אפליקציית ווב — היא עובדת על האייפון בלי התקנה ובלי חשבון מפתחים. אם בעתיד יהיה Mac, אפשר לעטוף את הקוד הזה ב-SwiftUI או ב-Capacitor ולהפיק IPA.
+* הורדה: https://github.com/troy533/matzav-trainer/releases/tag/ipa-latest (קובץ `MatzavTrainer.ipa`).
+* גם בלשונית **Actions** יש את הקובץ בתור Artifact של הריצה האחרונה.
+
+הקובץ **לא חתום**. אייפון לא מתקין קובץ לא חתום. צריך לחתום עליו מחדש במחשב, למשל עם Sideloadly או AltStore, עם חשבון Apple חינמי. החשבון החינמי נותן 7 ימים ואז צריך לחתום שוב.
+מי שרוצה לבנות לבד על Mac:
+
+```shell
+brew install xcodegen
+xcodegen generate
+xcodebuild -project MatzavTrainer.xcodeproj -scheme MatzavTrainer \
+  -configuration Release -sdk iphoneos -derivedDataPath build \
+  CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+mkdir -p Payload && cp -R build/Build/Products/Release-iphoneos/MatzavTrainer.app Payload/
+zip -qry MatzavTrainer.ipa Payload
+```
+
+בלי IPA אפשר תמיד להשתמש באפליקציית הווב עצמה (ראה למעלה).
 
 ## בטיחות
 
