@@ -12,6 +12,8 @@ import os
 
 from PIL import Image, ImageDraw
 
+# Design tokens:
+#   background #0B0D10, accent #B8FF2C
 BG = (11, 13, 16)        # #0B0D10
 MINT = (184, 255, 44)    # #B8FF2C
 S = 4096                 # draw big, then shrink — smooth edges
