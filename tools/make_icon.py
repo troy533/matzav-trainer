@@ -12,8 +12,8 @@ import os
 
 from PIL import Image, ImageDraw
 
-BG = (15, 18, 22)        # #0f1216
-MINT = (61, 220, 151)    # #3ddc97
+BG = (11, 13, 16)        # #0B0D10
+MINT = (184, 255, 44)    # #B8FF2C
 S = 4096                 # draw big, then shrink — smooth edges
 K = S / 1024
 
